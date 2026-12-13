@@ -9,6 +9,8 @@ resource "google_project_service" "apis" {
     "secretmanager.googleapis.com",
     "iamcredentials.googleapis.com",
     "sts.googleapis.com",
+    "cloudbilling.googleapis.com",
+    "billingbudgets.googleapis.com",
   ])
   project            = var.project_id
   service            = each.value
