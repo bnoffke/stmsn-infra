@@ -117,6 +117,7 @@ resource "google_storage_bucket_iam_binding" "bronze_object_viewer" {
   bucket = module.bronze.name
   role   = "roles/storage.objectViewer"
   members = concat([
+    "allUsers",
     local.sa.dbt_sa,
     local.sa.duckdb_reader,
     local.sa.streamlit_reader,
@@ -172,7 +173,7 @@ resource "google_storage_bucket_iam_binding" "lake_object_viewer" {
   bucket = module.lake.name
   role   = "roles/storage.objectViewer"
   members = concat(
-    [local.sa.ci_docs, local.sa.duckdb_reader, local.sa.streamlit_reader],
+    ["allUsers", local.sa.ci_docs, local.sa.duckdb_reader, local.sa.streamlit_reader],
     local.guest_members
   )
 }
@@ -194,7 +195,7 @@ resource "google_storage_bucket_iam_binding" "meta_object_viewer" {
   bucket = module.meta.name
   role   = "roles/storage.objectViewer"
   members = concat(
-    [local.sa.ci_docs, local.sa.duckdb_reader, local.sa.streamlit_reader],
+    ["allUsers", local.sa.ci_docs, local.sa.duckdb_reader, local.sa.streamlit_reader],
     local.guest_members
   )
 }
